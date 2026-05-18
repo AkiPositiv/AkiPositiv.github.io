@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — AkiDev</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script>try{if(localStorage.getItem('portfolio-theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body>
+
+    <div id="train-overlay">
+        <div class="gt-slice"></div>
+        <div class="gt-slice"></div>
+        <div class="gt-slice"></div>
+        <div class="gt-slice"></div>
+        <div class="gt-slice"></div>
+    </div>
+
+    <div class="page-wrapper">
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo"><span>Aki</span>Dev</a>
+                <ul class="nav-links" id="nav-menu">
+                    <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">Обо мне</a></li>
+                    <li><a href="projects.html" data-i18n="nav.projects">Проекты</a></li>
+                    <li><a href="contact.html" class="active" data-i18n="nav.contact">Контакты</a></li>
+                </ul>
+                <div class="lang-switcher">
+                    <button class="lang-btn" data-lang="ru">RU</button>
+                    <button class="lang-btn active" data-lang="uz">UZ</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Тёмная тема">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Открыть меню">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+
+        <section class="content-section">
+            <div class="container">
+                <h2 data-i18n="contact.title">Свяжитесь со мной</h2>
+                <p class="section-subtitle" data-i18n="contact.subtitle">Готов к сотрудничеству и новым профессиональным вызовам.</p>
+                <div class="contact-grid">
+
+                    <div class="contact-card reveal">
+                        <i class="fas fa-envelope"></i>
+                        <h3 data-i18n="contact.email">Email</h3>
+                        <a href="mailto:akbarxoja03@gmail.com">akbarxoja03@gmail.com</a>
+                    </div>
+
+                    <div class="contact-card reveal">
+                        <i class="fab fa-telegram-plane"></i>
+                        <h3 data-i18n="contact.tg">Telegram</h3>
+                        <a href="https://t.me/P_Positiv" target="_blank">@P_Positiv</a>
+                    </div>
+
+                    <div class="contact-card reveal">
+                        <i class="fas fa-phone-alt"></i>
+                        <h3 data-i18n="contact.phone">Телефон</h3>
+                        <p>+998 99 685 44 94</p>
+                    </div>
+
+                </div>
+
+                <div class="social-links reveal">
+                    <a href="https://github.com/AkiPositiv" class="social-link" target="_blank" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://t.me/P_Positiv" class="social-link" target="_blank" aria-label="Telegram">
+                        <i class="fab fa-telegram-plane"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+
+                <div style="text-align:center;">
+                    <div class="response-badge">
+                        <i class="fas fa-clock"></i>
+                        <span data-i18n="response.badge">Обычно отвечаю в течение 24 часов</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p data-i18n="footer">&copy; 2025 Хожиакбар. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+    </script>
+    <script src="i18n.js"></script>
+    <script src="theme.js"></script>
+    <script src="animations.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проекты — AkiDev</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script>try{if(localStorage.getItem('portfolio-theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body>
+
+    <div id="train-overlay">
+        <div class="gt-slice"></div>
+        <div class="gt-slice"></div>
+        <div class="gt-slice"></div>
+        <div class="gt-slice"></div>
+        <div class="gt-slice"></div>
+    </div>
+
+    <div class="page-wrapper">
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo"><span>Aki</span>Dev</a>
+                <ul class="nav-links" id="nav-menu">
+                    <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">Обо мне</a></li>
+                    <li><a href="projects.html" class="active" data-i18n="nav.projects">Проекты</a></li>
+                    <li><a href="contact.html" data-i18n="nav.contact">Контакты</a></li>
+                </ul>
+                <div class="lang-switcher">
+                    <button class="lang-btn" data-lang="ru">RU</button>
+                    <button class="lang-btn active" data-lang="uz">UZ</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Тёмная тема">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Открыть меню">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+
+        <section class="content-section">
+            <div class="container">
+                <h2 data-i18n="projects.title">Мои Проекты</h2>
+
+                <div class="project-filters">
+                    <button class="filter-btn active" data-filter="all" data-i18n="filter.all">Все</button>
+                    <button class="filter-btn" data-filter="Flutter">Flutter</button>
+                    <button class="filter-btn" data-filter="OpenAI API">OpenAI API</button>
+                    <button class="filter-btn" data-filter="Mobile">Mobile</button>
+                    <button class="filter-btn" data-filter="Web">Web</button>
+                </div>
+
+                <div class="project-gallery">
+
+                    <div class="project-card reveal">
+                        <div class="project-screenshots-wrapper">
+                            <div class="project-screenshot">
+                                <a href="images/project-readify.jpg" target="_blank">
+                                    <img src="images/project-readify.jpg" alt="Readify">
+                                </a>
+                            </div>
+                            <div class="project-screenshot">
+                                <a href="images/project-readify-2.jpg" target="_blank">
+                                    <img src="images/project-readify-2.jpg" alt="Readify 2">
+                                </a>
+                            </div>
+                            <div class="project-overlay">
+                                <span class="project-overlay-btn" data-i18n="overlay.btn">Подробнее →</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-num">01</span>
+                            <h3 data-i18n="p1.title">Readify: Интерактивный Учебник Чтения</h3>
+                            <p data-i18n="p1.desc">Проект разработан для помощи детям в обучении чтению. Приложение предлагает структурированный подход через три уровня сложности и раздел для изучения алфавита.</p>
+                            <div class="tags">
+                                <span class="tag">Dart/Flutter</span>
+                                <span class="tag">Mobile App</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card reveal">
+                        <div class="project-screenshots-wrapper">
+                            <div class="project-screenshot">
+                                <a href="images/project-corrector.jpg" target="_blank">
+                                    <img src="images/project-corrector.jpg" alt="AI Text Corrector">
+                                </a>
+                            </div>
+                            <div class="project-screenshot">
+                                <a href="images/project-corrector-2.jpg" target="_blank">
+                                    <img src="images/project-corrector-2.jpg" alt="AI Text Corrector 2">
+                                </a>
+                            </div>
+                            <div class="project-overlay">
+                                <span class="project-overlay-btn" data-i18n="overlay.btn">Подробнее →</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-num">02</span>
+                            <h3 data-i18n="p2.title">AI Text Corrector: Корректор Текста на Базе ИИ</h3>
+                            <p data-i18n="p2.desc">Инновационное приложение для автоматической коррекции грамматических и орфографических ошибок на английском, русском и узбекском языках.</p>
+                            <div class="tags">
+                                <span class="tag">Dart/Flutter</span>
+                                <span class="tag">OpenAI API</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card reveal">
+                        <div class="project-screenshots-wrapper">
+                            <div class="project-screenshot">
+                                <a href="images/project-dictation.jpg" target="_blank">
+                                    <img src="images/project-dictation.jpg" alt="Анализатор Диктанта">
+                                </a>
+                            </div>
+                            <div class="project-screenshot">
+                                <a href="images/project-dictation-2.jpg" target="_blank">
+                                    <img src="images/project-dictation-2.jpg" alt="Анализатор Диктанта 2">
+                                </a>
+                            </div>
+                            <div class="project-overlay">
+                                <span class="project-overlay-btn" data-i18n="overlay.btn">Подробнее →</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-num">03</span>
+                            <h3 data-i18n="p3.title">Анализатор Диктанта: Интеллектуальная Проверка</h3>
+                            <p data-i18n="p3.desc">Многофункциональный инструмент для анализа и проверки текстов диктантов с поддержкой загрузки из документов, изображений и ручного ввода.</p>
+                            <div class="tags">
+                                <span class="tag">OpenAI API</span>
+                                <span class="tag">Dart/Flutter</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card reveal">
+                        <div class="project-screenshots-wrapper">
+                            <div class="project-screenshot">
+                                <a href="images/collegewebsite.jpg" target="_blank">
+                                    <img src="images/collegewebsite.jpg" alt="Сайт Колледжа">
+                                </a>
+                            </div>
+                            <div class="project-screenshot">
+                                <a href="images/collegewebsite-2.jpg" target="_blank">
+                                    <img src="images/collegewebsite-2.jpg" alt="Сайт Колледжа 2">
+                                </a>
+                            </div>
+                            <div class="project-overlay">
+                                <span class="project-overlay-btn" data-i18n="overlay.btn">Подробнее →</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-num">04</span>
+                            <h3 data-i18n="p4.title">Сайт Колледжа</h3>
+                            <p data-i18n="p4.desc">Информационный веб-сайт для учебного заведения. Расписание занятий, новости, страницы факультетов и контактная информация для студентов и преподавателей.</p>
+                            <div class="tags">
+                                <span class="tag">HTML/CSS</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Web</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card reveal">
+                        <div class="project-screenshots-wrapper">
+                            <div class="project-screenshot-ph">
+                                <i class="fab fa-python"></i>
+                                <span class="pph-label">Python</span>
+                            </div>
+                            <div class="project-screenshot-ph">
+                                <i class="fab fa-telegram-plane"></i>
+                                <span class="pph-label">Telegram Bot</span>
+                            </div>
+                            <div class="project-overlay">
+                                <span class="project-overlay-btn" data-i18n="overlay.btn">Подробнее →</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-num">05</span>
+                            <h3 data-i18n="p5.title">Проект — скоро</h3>
+                            <p data-i18n="p5.desc">Описание проекта будет добавлено. Здесь можно описать стек технологий, основные функции и задачи, которые решает проект.</p>
+                            <div class="tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">Telegram Bot</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p data-i18n="footer">&copy; 2025 Хожиакбар. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+    </script>
+    <script src="i18n.js"></script>
+    <script src="theme.js"></script>
+    <script src="animations.js"></script>
+</body>
+</html>
