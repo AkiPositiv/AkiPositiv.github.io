@@ -857,65 +857,19 @@ footer p {
 }
 
 /* ════════════════════════════════════════════════
-   Glitch Page Transition
+   Iris Page Transition
    ════════════════════════════════════════════════ */
-#train-overlay {
+.iris-overlay {
     position: fixed; inset: 0;
-    z-index: 9999; pointer-events: none; overflow: hidden;
-}
-#train-bar { display: none; }
-
-.gt-slice {
-    position: absolute;
-    left: -2px; right: -2px;
+    z-index: 9999; pointer-events: none;
     background: var(--primary-color);
-    transform: translateX(-102%);
+    clip-path: circle(0% at var(--ix, 50%) var(--iy, 50%));
+    transition: clip-path 0.5s cubic-bezier(0.77, 0, 0.18, 1);
 }
-.gt-slice:nth-child(1) { top: 0;    height: 21%; }
-.gt-slice:nth-child(2) { top: 20%;  height: 19%; }
-.gt-slice:nth-child(3) { top: 38%;  height: 24%; }
-.gt-slice:nth-child(4) { top: 61%;  height: 18%; }
-.gt-slice:nth-child(5) { top: 78%;  height: 22%; }
-
-#train-overlay.exiting .gt-slice {
-    animation: gtIn 0.36s cubic-bezier(0.77, 0, 0.18, 1) forwards;
+.iris-overlay.iris-covering {
+    clip-path: circle(150% at var(--ix, 50%) var(--iy, 50%));
 }
-#train-overlay.exiting .gt-slice:nth-child(1) { animation-delay: 0ms;  }
-#train-overlay.exiting .gt-slice:nth-child(2) { animation-delay: 30ms; }
-#train-overlay.exiting .gt-slice:nth-child(3) { animation-delay: 8ms;  }
-#train-overlay.exiting .gt-slice:nth-child(4) { animation-delay: 44ms; }
-#train-overlay.exiting .gt-slice:nth-child(5) { animation-delay: 18ms; }
-
-@keyframes gtIn {
-    0%   { transform: translateX(-102%); }
-    62%  { transform: translateX(5px); }
-    78%  { transform: translateX(-3px); }
-    100% { transform: translateX(0); }
-}
-
-#train-overlay.entering .gt-slice {
-    transform: translateX(0);
-    animation: gtOut 0.36s cubic-bezier(0.77, 0, 0.18, 1) forwards;
-}
-#train-overlay.entering .gt-slice:nth-child(1) { animation-delay: 0ms;  }
-#train-overlay.entering .gt-slice:nth-child(2) { animation-delay: 34ms; }
-#train-overlay.entering .gt-slice:nth-child(3) { animation-delay: 10ms; }
-#train-overlay.entering .gt-slice:nth-child(4) { animation-delay: 50ms; }
-#train-overlay.entering .gt-slice:nth-child(5) { animation-delay: 22ms; }
-
-@keyframes gtOut {
-    0%   { transform: translateX(0); }
-    100% { transform: translateX(102%); }
-}
-
-.page-slide-in { animation: pageGlitchIn 0.5s ease 0.1s both; }
-@keyframes pageGlitchIn {
-    0%   { transform: translateX(18px); opacity: 0; filter: brightness(1.8) blur(2px); }
-    18%  { transform: translateX(-6px); opacity: 0.85; filter: brightness(1.4) blur(0px); }
-    35%  { transform: translateX(4px); opacity: 0.95; filter: brightness(0.85); }
-    55%  { transform: translateX(-2px); opacity: 1; filter: brightness(1.08); }
-    100% { transform: translateX(0); opacity: 1; filter: brightness(1); }
-}
+.iris-overlay.iris-no-transition { transition: none; }
 
 /* ════════════════════════════════════════════════
    Curtain Text Animations
@@ -1523,4 +1477,11 @@ html.dark .contact-card::before {
     }
     .scroll-spine, .mesh-bg { display: none !important; }
     .gallery-track { transform: none !important; }
+    .iris-overlay {
+        transition-duration: 0.15s !important;
+        transition-property: opacity !important;
+        clip-path: none !important;
+        opacity: 0;
+    }
+    .iris-overlay.iris-covering { opacity: 1 !important; }
 }
