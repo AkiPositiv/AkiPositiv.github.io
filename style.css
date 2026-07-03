@@ -402,7 +402,6 @@ p { color: var(--light-text-color); font-size: 1rem; line-height: 1.75; }
 /* ════════════════════════════════════════════════
    Tech Stack Badges
    ════════════════════════════════════════════════ */
-.tech-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.75rem; }
 .tech-badge {
     display: inline-flex;
     align-items: center;
@@ -849,7 +848,7 @@ footer p {
     .skills-card { position: static; }
     .about-text h2 { text-align: center; }
     .about-text h2::after { margin: 12px auto 1rem; }
-    .tech-stack { justify-content: center; }
+    .tech-marquee { -webkit-mask-image: none; mask-image: none; }
     .hero-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
     .hero-buttons .btn { margin-right: 0; }
     .scroll-indicator { display: none; }
@@ -1390,4 +1389,138 @@ html.dark .timeline-item.past .timeline-dot::after { background: var(--border-co
 
 html.dark .contact-card::before {
     background: linear-gradient(90deg, #8b7cf8, #f0a84e);
+}
+
+/* ════════════════════════════════════════════════
+   Bold Scroll Effects
+   ════════════════════════════════════════════════ */
+
+/* 1 — Parallax hero background (JS sets transform each frame) */
+.hero-orb-1, .hero-orb-2, .hero-grid { will-change: transform; }
+
+/* 2 — SVG scroll spine */
+.scroll-spine {
+    position: fixed;
+    left: 18px; top: 0;
+    width: 2px; height: 100vh;
+    z-index: 40;
+    pointer-events: none;
+}
+.scroll-spine svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.scroll-spine line {
+    stroke: var(--primary-color);
+    stroke-width: 2;
+    opacity: 0.45;
+}
+@media (max-width: 900px) { .scroll-spine { display: none; } }
+
+/* 3 — Hero → Stats scroll handover */
+.hero-content { will-change: transform, opacity; }
+.stats-section { --stats-scale: 1; }
+.stat-number { transform: scale(var(--stats-scale)); }
+
+/* 4 — Sticky About: active-skill highlight */
+.skills-card li {
+    border-left: 2px solid transparent;
+    padding-left: 8px;
+    margin-left: -8px;
+    border-radius: 4px;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+.skills-card li.skill-active {
+    border-left-color: var(--primary-color);
+    background-color: rgba(var(--primary-rgb), 0.07);
+}
+
+/* 5 — Scroll-linked heading wipe */
+.heading-wipe {
+    --wipe: 0%;
+    clip-path: inset(0 calc(100% - var(--wipe)) 0 0);
+    will-change: clip-path;
+}
+
+/* 6 — Pinned horizontal project gallery */
+@media (min-width: 901px) {
+    .gallery-viewport.pin-active {
+        position: sticky;
+        top: 90px;
+        overflow: hidden;
+    }
+    .gallery-track.pin-active {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 1.75rem;
+        will-change: transform;
+    }
+    .gallery-track.pin-active .project-card { flex: 0 0 400px; }
+}
+.gallery-dots { display: none; justify-content: center; gap: 8px; margin-top: 1.75rem; }
+.gallery-dots.pin-active { display: flex; }
+.gallery-dots span {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--border-color);
+    transition: background-color 0.2s, transform 0.2s;
+}
+.gallery-dots span.active { background: var(--primary-color); transform: scale(1.35); }
+
+/* 7 — 3D-tilt project card entrance */
+.reveal.reveal-tilt {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(22deg) translateY(26px) scale(0.96);
+    transform-origin: 50% 100%;
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.reveal-tilt.visible {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+}
+
+/* 8 — Magnetic buttons + glow pulse */
+@keyframes glowPulseIn {
+    0%   { box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0.45); }
+    70%  { box-shadow: 0 0 0 14px rgba(var(--primary-rgb), 0); }
+    100% { box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0); }
+}
+.glow-pulse-in { animation: glowPulseIn 0.9s ease-out; }
+
+/* 9 — Scroll-reactive mesh gradient background */
+.mesh-bg {
+    position: fixed;
+    inset: -10%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 22% 24%, rgba(var(--primary-rgb), 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 78% 68%, rgba(var(--accent-rgb), 0.08) 0%, transparent 50%);
+    will-change: transform;
+}
+
+/* 10 — Velocity-linked tech-stack marquee */
+.tech-marquee {
+    margin-top: 1.75rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.tech-track {
+    display: flex;
+    gap: 6px;
+    width: max-content;
+    animation: marqueeScroll var(--marquee-duration, 22s) linear infinite;
+}
+@keyframes marqueeScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* Reduced motion — disable/soften all of the above */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+    .scroll-spine, .mesh-bg { display: none !important; }
+    .gallery-track { transform: none !important; }
 }

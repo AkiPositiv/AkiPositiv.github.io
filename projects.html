@@ -46,7 +46,7 @@
 
         <section class="content-section">
             <div class="container">
-                <h2 data-i18n="projects.title">Мои Проекты</h2>
+                <h2 class="heading-wipe" data-i18n="projects.title">Мои Проекты</h2>
 
                 <div class="project-filters">
                     <button class="filter-btn active" data-filter="all" data-i18n="filter.all">Все</button>
@@ -56,9 +56,11 @@
                     <button class="filter-btn" data-filter="Web">Web</button>
                 </div>
 
-                <div class="project-gallery">
+                <div class="gallery-pin-wrap" id="gallery-pin-wrap">
+                <div class="gallery-viewport" id="gallery-viewport">
+                <div class="project-gallery gallery-track" id="gallery-track">
 
-                    <div class="project-card reveal">
+                    <div class="project-card reveal reveal-tilt">
                         <div class="project-screenshots-wrapper">
                             <div class="project-screenshot">
                                 <a href="images/project-readify.jpg" target="_blank">
@@ -85,7 +87,7 @@
                         </div>
                     </div>
 
-                    <div class="project-card reveal">
+                    <div class="project-card reveal reveal-tilt">
                         <div class="project-screenshots-wrapper">
                             <div class="project-screenshot">
                                 <a href="images/project-corrector.jpg" target="_blank">
@@ -112,7 +114,7 @@
                         </div>
                     </div>
 
-                    <div class="project-card reveal">
+                    <div class="project-card reveal reveal-tilt">
                         <div class="project-screenshots-wrapper">
                             <div class="project-screenshot">
                                 <a href="images/project-dictation.jpg" target="_blank">
@@ -139,7 +141,7 @@
                         </div>
                     </div>
 
-                    <div class="project-card reveal">
+                    <div class="project-card reveal reveal-tilt">
                         <div class="project-screenshots-wrapper">
                             <div class="project-screenshot">
                                 <a href="images/collegewebsite.jpg" target="_blank">
@@ -167,7 +169,7 @@
                         </div>
                     </div>
 
-                    <div class="project-card reveal">
+                    <div class="project-card reveal reveal-tilt">
                         <div class="project-screenshots-wrapper">
                             <div class="project-screenshot-ph">
                                 <i class="fab fa-python"></i>
@@ -192,6 +194,9 @@
                         </div>
                     </div>
 
+                </div>
+                <div class="gallery-dots" id="gallery-dots"></div>
+                </div>
                 </div>
             </div>
         </section>
