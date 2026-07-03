@@ -1,26 +1,52 @@
 (function () {
   'use strict';
 
-  var overlay = document.getElementById('train-overlay');
-  var wrapper = document.querySelector('.page-wrapper');
+  // ── 1/2. Iris circle-reveal page transition ───────────────────────────────
+  // Injected once per page load (before first paint, since this script runs
+  // synchronously at the end of <body>) so there's no per-page markup to keep
+  // in sync across index/about/projects/contact.
+  var iris = document.createElement('div');
+  iris.className = 'iris-overlay';
+  iris.id = 'iris-overlay';
+  document.body.appendChild(iris);
 
-  // ── 1. Train — Enter ─────────────────────────────────────────────────────
-  if (overlay && sessionStorage.getItem('train-enter')) {
-    sessionStorage.removeItem('train-enter');
-    overlay.classList.add('entering');
-    if (wrapper) wrapper.classList.add('page-slide-in');
+  var irisEnter = null;
+  try { irisEnter = JSON.parse(sessionStorage.getItem('iris-enter')); } catch (e) { irisEnter = null; }
+
+  if (irisEnter) {
+    sessionStorage.removeItem('iris-enter');
+    iris.style.setProperty('--ix', irisEnter.x + '%');
+    iris.style.setProperty('--iy', irisEnter.y + '%');
+    iris.classList.add('iris-no-transition', 'iris-covering');
+    void iris.offsetWidth; // force the browser to commit the "already covering" state
+    requestAnimationFrame(function () {
+      iris.classList.remove('iris-no-transition');
+      requestAnimationFrame(function () { iris.classList.remove('iris-covering'); });
+    });
   }
 
-  // ── 2. Train — Exit ──────────────────────────────────────────────────────
   document.querySelectorAll('a[href]').forEach(function (link) {
     var href = link.getAttribute('href');
     if (!href || href.startsWith('#') || href.startsWith('mailto:') ||
         href.startsWith('tel:') || href.startsWith('http') || link.target === '_blank') return;
     link.addEventListener('click', function (e) {
       e.preventDefault();
-      sessionStorage.setItem('train-enter', '1');
-      if (overlay) overlay.classList.add('exiting');
-      setTimeout(function () { window.location.href = href; }, 420);
+      var x, y;
+      if (e.clientX || e.clientY) {
+        x = (e.clientX / window.innerWidth) * 100;
+        y = (e.clientY / window.innerHeight) * 100;
+      } else {
+        // Keyboard/no-coordinate activation (e.g. Enter on a focused link):
+        // originate from the link itself rather than an arbitrary point.
+        var rect = link.getBoundingClientRect();
+        x = ((rect.left + rect.width / 2) / window.innerWidth) * 100;
+        y = ((rect.top + rect.height / 2) / window.innerHeight) * 100;
+      }
+      sessionStorage.setItem('iris-enter', JSON.stringify({ x: x, y: y }));
+      iris.style.setProperty('--ix', x + '%');
+      iris.style.setProperty('--iy', y + '%');
+      iris.classList.add('iris-covering');
+      setTimeout(function () { window.location.href = href; }, 500);
     });
   });
 
