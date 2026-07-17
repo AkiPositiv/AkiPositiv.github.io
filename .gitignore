@@ -2,3 +2,5 @@
 .claude
 .superpowers
 desktop.ini
+node_modules
+dist
