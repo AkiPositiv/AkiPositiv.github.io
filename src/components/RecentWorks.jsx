@@ -40,7 +40,10 @@ export default function RecentWorks() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7">
-            <div className="relative h-[340px] sm:h-[450px] md:h-[480px]" style={{ perspective: '1200px' }}>
+            <div
+              className="relative overflow-hidden h-[340px] sm:h-[450px] md:h-[480px]"
+              style={{ perspective: '1200px' }}
+            >
               {projects.map((project, index) => {
                 const diff = (index - activeIdx + total) % total;
                 return (
