@@ -1,0 +1,42 @@
+export const projects = [
+  {
+    id: 'readify',
+    image: '/images/project-readify.jpg',
+    link: '/images/project-readify-2.jpg',
+    titleKey: 'p1.title',
+    descKey: 'p1.desc',
+    tags: ['Dart/Flutter', 'Mobile App'],
+  },
+  {
+    id: 'corrector',
+    image: '/images/project-corrector.jpg',
+    link: '/images/project-corrector-2.jpg',
+    titleKey: 'p2.title',
+    descKey: 'p2.desc',
+    tags: ['Dart/Flutter', 'OpenAI API'],
+  },
+  {
+    id: 'dictation',
+    image: '/images/project-dictation.jpg',
+    link: '/images/project-dictation-2.jpg',
+    titleKey: 'p3.title',
+    descKey: 'p3.desc',
+    tags: ['OpenAI API', 'Dart/Flutter'],
+  },
+  {
+    id: 'college',
+    image: '/images/collegewebsite.jpg',
+    link: '/images/collegewebsite-2.jpg',
+    titleKey: 'p4.title',
+    descKey: 'p4.desc',
+    tags: ['HTML/CSS', 'JavaScript', 'Web'],
+  },
+  {
+    id: 'soon',
+    image: null,
+    link: null,
+    titleKey: 'p5.title',
+    descKey: 'p5.desc',
+    tags: ['Python', 'Telegram Bot'],
+  },
+];
