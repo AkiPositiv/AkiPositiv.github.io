@@ -769,6 +769,8 @@ p { color: var(--light-text-color); font-size: 1rem; line-height: 1.75; }
     border: 1px solid rgba(var(--primary-rgb), 0.14);
     letter-spacing: 0.02em;
 }
+a.tag { text-decoration: none; cursor: pointer; }
+a.tag:hover { background-color: rgba(var(--primary-rgb), 0.14); }
 
 /* ════════════════════════════════════════════════
    Contact
@@ -932,6 +934,8 @@ footer p {
     background: rgba(255,255,255,0.08);
     font-family: var(--font-family);
     cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
     transition: background 0.2s, border-color 0.2s;
 }
 .project-overlay-btn:hover {
