@@ -368,6 +368,62 @@
         el.addEventListener('mouseleave', function () { el.style.transform = ''; });
       });
     }
+
+    // Hero badge — idle CSS swing (style.css) + JS-driven damped impulse on hover/touch
+    var badgeRig = document.getElementById('hero-badge');
+    if (badgeRig) {
+      var badgeAngle    = 0;
+      var badgeVelocity = 0;
+      var badgeRAF      = null;
+
+      function currentBadgeAngle() {
+        var m = getComputedStyle(badgeRig).transform;
+        if (!m || m === 'none') return 0;
+        var match = /matrix\(([^)]+)\)/.exec(m);
+        if (!match) return 0;
+        var parts = match[1].split(',').map(parseFloat);
+        return Math.atan2(parts[1], parts[0]) * (180 / Math.PI);
+      }
+
+      function stepBadgeSwing() {
+        var spring   = 0.012;
+        var damping  = 0.92;
+        badgeVelocity += -badgeAngle * spring;
+        badgeVelocity *= damping;
+        badgeAngle    += badgeVelocity;
+
+        if (Math.abs(badgeAngle) > 0.05 || Math.abs(badgeVelocity) > 0.05) {
+          badgeRig.style.transform = 'rotate(' + badgeAngle.toFixed(2) + 'deg)';
+          badgeRAF = requestAnimationFrame(stepBadgeSwing);
+        } else {
+          badgeRig.style.transform = '';
+          badgeRig.style.animationPlayState = 'running';
+          badgeRAF = null;
+        }
+      }
+
+      function triggerBadgeImpulse(strength) {
+        if (!badgeRAF) {
+          badgeAngle = currentBadgeAngle();
+          badgeRig.style.animationPlayState = 'paused';
+        }
+        badgeVelocity += strength;
+        if (!badgeRAF) badgeRAF = requestAnimationFrame(stepBadgeSwing);
+      }
+
+      if (pointerFine) {
+        badgeRig.addEventListener('pointerenter', function () { triggerBadgeImpulse(1.6); });
+      } else {
+        var badgeTouchObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            triggerBadgeImpulse(1.6);
+            badgeTouchObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.6 });
+        badgeTouchObserver.observe(badgeRig);
+      }
+    }
     var glowObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
