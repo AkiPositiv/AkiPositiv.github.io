@@ -149,7 +149,11 @@ Replace it with:
     width: 320px;
     position: relative;
     cursor: pointer;
-    transform-origin: top center;
+    /* Pivot at the ribbon's actual top edge (260px ribbon − 22px overlap into the
+       card), not the card's own top — the ribbon is absolutely positioned and
+       doesn't count toward .badge-rig's box, so "top center" alone would pivot
+       from the card instead of where the lanyard actually hangs from. */
+    transform-origin: 50% -238px;
     animation: badgeIdleSwing 4.5s ease-in-out infinite alternate;
 }
 @keyframes badgeIdleSwing {
@@ -162,10 +166,10 @@ Replace it with:
     bottom: 100%;
     margin-bottom: -22px;
     left: 50%;
-    transform: translateX(-50%);
     width: 34px;
     height: 260px;
     z-index: 0;
+    border-radius: 3px;
     background: linear-gradient(180deg, var(--primary-color), var(--accent-color));
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     display: flex;
@@ -173,6 +177,15 @@ Replace it with:
     justify-content: center;
     padding-bottom: 12px;
     pointer-events: none;
+    /* Independent, differently-timed flex on top of the rig's own swing — a rigid
+       ribbon that rotates in perfect lockstep with the card reads as a stick, not
+       cloth. This gives it a bit of visible "give" at the grommet joint. */
+    transform-origin: top center;
+    animation: ribbonFlex 2.6s ease-in-out infinite alternate;
+}
+@keyframes ribbonFlex {
+    0%   { transform: translateX(-50%) skewX(-2deg) rotate(-1.2deg); }
+    100% { transform: translateX(-50%) skewX(2deg) rotate(1.2deg); }
 }
 .badge-ribbon span {
     writing-mode: vertical-rl;
@@ -254,7 +267,7 @@ Replace it with:
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .badge-rig { animation: none; }
+    .badge-rig, .badge-ribbon { animation: none; }
 }
 ```
 
@@ -276,6 +289,7 @@ with:
     .badge-rig {
         width: 260px;
         margin: 0 auto 1.5rem auto;
+        transform-origin: 50% -178px;
     }
     .badge-ribbon { height: 200px; }
 ```
